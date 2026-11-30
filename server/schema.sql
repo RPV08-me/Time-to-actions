@@ -7,7 +7,6 @@ CREATE TABLE IF NOT EXISTS users (
     phone VARCHAR(20) NOT NULL,
     password_hash TEXT NOT NULL,
     avatar TEXT,
-    vk_id INTEGER UNIQUE,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

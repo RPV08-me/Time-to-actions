@@ -33,9 +33,9 @@ async function sendEmail(to, subject, text) {
     try {
         const mailOptions = {
             from: '"Время действий" <reshetilo654773@yandex.ru>',
-            to: to, // Кому
-            subject: subject, // Тема
-            text: text, // Текст
+            to: to,
+            subject: subject,
+            text: text,
         };
 
         const info = await transporter.sendMail(mailOptions);

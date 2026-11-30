@@ -18,10 +18,10 @@
     <main>
         <section class="timer_display_section">
             <div class="timer_boxes">
-    <div class="timer_box"><input type="number" id="hours" value="0" min="0" max="99" class="timer_input"></div>
-    <div class="timer_box"><input type="number" id="minutes" value="25" min="0" max="59" class="timer_input"></div>
-    <div class="timer_box"><input type="number" id="seconds" value="0" min="0" max="59" class="timer_input"></div>
-</div>
+                <div class="timer_box"><input type="number" id="hours" value="0" min="0" max="99" class="timer_input"></div>
+                <div class="timer_box"><input type="number" id="minutes" value="25" min="0" max="59" class="timer_input"></div>
+                <div class="timer_box"><input type="number" id="seconds" value="0" min="0" max="59" class="timer_input"></div>
+            </div>
             <div class="timer_labels">
                 <span class="timer_label">Часы</span>
                 <span class="timer_label">Минуты</span>
@@ -61,12 +61,37 @@
         <img class="image_footer" src="/img/Лого.webp" alt="Лого">
         <img class="image_footer" src="/img/ВК.webp" alt="Вконтакте">
     </footer>
-   <script src="/js_client/common.js"></script>
-<script src="/js_client/time.js"></script>
-<div class="modal_overlay" id="modalOverlay">
-    <div class="modal">
-        <p class="modal_message" id="modalMessage">Форма успешно отправлена.</p>
-        <button class="modal_button" id="modalButton">Хорошо</button>
+
+    <div class="modal_overlay" id="modalOverlay">
+        <div class="modal">
+            <p class="modal_message" id="modalMessage">Форма успешно отправлена.</p>
+            <button class="modal_button" id="modalButton">Хорошо</button>
+        </div>
     </div>
+
+    <div class="modal_overlay" id="exitConfirmModal">
+        <div class="modal exit_confirm_modal">
+            <button class="close_modal_btn" id="closeExitBtn">
+                <img src="/img/крестик.png" alt="Закрыть">
+            </button>
+
+            <img src="/img/Выход.webp" alt="Грустный смайлик" class="exit_img">
+
+            <p class="exit_title">
+                Вы отвлеклись! Хотите выйти?
+            </p>
+            <p class="exit_text">
+                Если вы выйдете, то таймер закончит свою работу.
+            </p>
+            
+            <div class="exit_buttons">
+                <button class="modal_button exit_yes_btn" id="confirmExitYes">Да</button>
+                <button class="modal_button exit_no_btn" id="confirmExitNo">Нет</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js_client/common.js"></script>
+    <script src="/js_client/time.js"></script>
 </body>
 </html>

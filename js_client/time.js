@@ -82,40 +82,36 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     };
 
-    window.addEventListener('beforeunload', (e) => {
-        if (isRunning) {
-            e.preventDefault();
-            e.returnValue = '';
-        }
-    });
+    const exitModal = document.getElementById('exitConfirmModal');
+    const confirmExitYes = document.getElementById('confirmExitYes');
+    const confirmExitNo = document.getElementById('confirmExitNo');
+    const closeExitBtn = document.getElementById('closeExitBtn');
+    let targetLink = null;
 
+    // Перехватываем клики по ВСЕМ ссылкам (включая логотип)
     document.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', (e) => {
             if (isRunning) {
-                e.preventDefault();
-                const overlay = document.getElementById('modalOverlay');
-                if (!overlay) return;
-                document.getElementById('modalMessage').textContent = 'Вы уверены, что хотите прервать таймер?';
-                overlay.classList.add('active');
-                document.getElementById('modalButton').onclick = () => {
-                    overlay.classList.remove('active');
-                };
-                
-                let yesBtn = document.getElementById('modalYesBtn');
-                if (!yesBtn) {
-                    yesBtn = document.createElement('button');
-                    yesBtn.id = 'modalYesBtn';
-                    yesBtn.className = 'modal_button';
-                    yesBtn.style.marginLeft = '10px';
-                    yesBtn.textContent = 'Прервать';
-                    document.querySelector('.modal').appendChild(yesBtn);
-                }
-                yesBtn.style.display = 'inline-block';
-                yesBtn.onclick = async () => {
-                    await finishTimer('interrupted');
-                    window.location.href = link.href;
-                };
+                e.preventDefault(); // Отменяем стандартный переход
+                targetLink = link.href; // Запоминаем, куда шли
+                exitModal.classList.add('active'); // Показываем окно
             }
         });
     });
+
+    confirmExitYes.onclick = async () => {
+        exitModal.classList.remove('active');
+        await finishTimer('interrupted');
+        if (targetLink) window.location.href = targetLink;
+    };
+
+    confirmExitNo.onclick = () => {
+        exitModal.classList.remove('active');
+        targetLink = null;
+    };
+
+    closeExitBtn.onclick = () => {
+        exitModal.classList.remove('active');
+        targetLink = null;
+    };
 });

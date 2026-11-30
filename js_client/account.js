@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (habits.length === 0) {
             grid.innerHTML = `
-                <p style="color:#D09CD0; font-size: 36px; font-weight: 700; grid-column: 1/-1; text-align:center;">
+                <p class="empty-habits-text">
                     Привычек пока нет! Давайте создадим новые.
                 </p>`;
             return;
@@ -46,10 +46,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         habits.forEach(h => {
             const card = document.createElement('div');
             card.className = 'habit_card';
-            
             card.innerHTML = `
-                <div class="habit_icon" style="overflow:hidden; display:flex; justify-content:center; align-items:center;">
-                    ${h.image_path ? `<img src="${h.image_path}" style="width:100%;height:100%;object-fit:cover;">` : '<span style="color:white; font-size:24px;">✔</span>'}
+                <div class="habit_icon">
+                    ${h.image_path ? `<img src="${h.image_path}" alt="${h.name_habit}">` : '<span class="check-icon">✔</span>'}
                 </div>
                 <span class="habit_name">${h.name_habit}</span>
             `;
@@ -87,11 +86,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
     }
 
-       async function renderHabitsTable() {
+    async function renderHabitsTable() {
         const tbody = document.getElementById('habitsTableBody');
         if (!tbody) return;
         
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#D09CD0;">Загрузка...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="table-status">Загрузка...</td></tr>';
 
         try {
             const response = await api('/api/habits/stats/table');
@@ -99,7 +98,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const tableData = response.tableData || [];
             
             if (!tableData || tableData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#D09CD0;">У вас пока нет привычек</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="table-status">У вас пока нет привычек</td></tr>`;
                 return;
             }
 
@@ -122,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         } catch (e) {
             console.error('ОШИБКА ЗАГРУЗКИ ТАБЛИЦЫ:', e); 
-            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#D09CD0;">Не удалось загрузить данные</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" class="table-status">Не удалось загрузить данные</td></tr>`;
         }
     }
    
@@ -142,7 +141,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             const ctxTime = timeCanvas.getContext('2d');
             
             const hasData = stats.length > 0 && stats.some(s => s.seconds > 0);
-
             const defaultColors = ['#D09CD0', '#EAB7EA', '#E7CEF2', '#C29BC9'];
 
             new Chart(ctxTime, {
@@ -151,11 +149,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     labels: hasData ? stats.map(s => s.name) : ['Пока нет записей'],
                     datasets: [{
                         data: hasData ? stats.map(s => Number((s.seconds / 3600).toFixed(2))) : [1],
-                        
                         backgroundColor: hasData 
                             ? stats.map((s, index) => s.color || defaultColors[index % defaultColors.length]) 
                             : ['#F1E6F6'],
-                            
                         borderWidth: 2,
                         borderColor: '#ffffff'
                     }]
