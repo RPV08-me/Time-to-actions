@@ -27,7 +27,8 @@ function setFieldState(input, errorMessage) {
     const group = input.closest('.input_group');
     if (!group) return false;
     if (errorMessage) {
-        group.classList.add('invalid'); group.classList.remove('valid');
+        group.classList.add('invalid'); 
+        group.classList.remove('valid');
         const errEl = group.querySelector('.error_message');
         if (errEl) errEl.textContent = errorMessage;
         return false;
