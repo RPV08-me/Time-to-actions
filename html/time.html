@@ -14,7 +14,6 @@
             <a href="account.html"><img class="logo" src="/img/Лого.webp" alt="Логотип"></a>
         </div>
     </header>
-
     <main>
         <section class="timer_display_section">
             <div class="timer_boxes">
@@ -29,7 +28,6 @@
             </div>
             <button class="timer_button" id="timer_start">Начать</button>
         </section>
-
         <section class="categories_section">
             <div class="categories_grid">
                 <div class="category_card" data_category="study">
@@ -48,49 +46,42 @@
                     <button class="category_select_btn">Выбрать</button>
                 </div>
                 <div class="category_card" data_category="home">
-                    <div class="category_icon"><img src="/img/Уборка.webp"></div>
+                    <div class="category_icon"><img src="/img/Домашние дела.webp"></div>
                     <span class="category_name">Домашние дела</span>
                     <button class="category_select_btn">Выбрать</button>
                 </div>
             </div>
         </section>
     </main>
-
     <footer>
-        <img class="image_footer" src="/img/Макс.webp" alt="Макс">
-        <img class="image_footer" src="/img/Лого.webp" alt="Лого">
-        <img class="image_footer" src="/img/ВК.webp" alt="Вконтакте">
+        <a href="https://max.ru/u/f9LHodD0cOJzXOp15cYrMzF7cakjLLA7mS6k8PkLpAM9CzcNUrWTS0-Nlno"><img class="image_footer" src="/img/Макс.webp" alt="Макс"></a>
+        <a href="/html/main.html"><img class="image_footer" src="/img/Лого.webp" alt="Лого"></a>
+        <a href="https://vk.ru/id876522960"><img class="image_footer" src="/img/ВК.webp" alt="Вконтакте"></a>
     </footer>
-
     <div class="modal_overlay" id="modalOverlay">
         <div class="modal">
             <p class="modal_message" id="modalMessage">Форма успешно отправлена.</p>
             <button class="modal_button" id="modalButton">Хорошо</button>
         </div>
     </div>
-
     <div class="modal_overlay" id="exitConfirmModal">
         <div class="modal exit_confirm_modal">
             <button class="close_modal_btn" id="closeExitBtn">
                 <img src="/img/крестик.png" alt="Закрыть">
             </button>
-
             <img src="/img/Выход.webp" alt="Грустный смайлик" class="exit_img">
-
             <p class="exit_title">
                 Вы отвлеклись! Хотите выйти?
             </p>
             <p class="exit_text">
                 Если вы выйдете, то таймер закончит свою работу.
             </p>
-            
             <div class="exit_buttons">
                 <button class="modal_button exit_yes_btn" id="confirmExitYes">Да</button>
                 <button class="modal_button exit_no_btn" id="confirmExitNo">Нет</button>
             </div>
         </div>
     </div>
-
     <script src="/js_client/common.js"></script>
     <script src="/js_client/time.js"></script>
 </body>

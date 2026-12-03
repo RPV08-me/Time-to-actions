@@ -3,367 +3,268 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: "Lato", sans-serif;
     width: 100%;
-    overflow-x: hidden;
     background-color: #ffffff;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
-
 header {
     background-color: #E7CEF2;
     width: 100%;
 }
-
 .header_first {
     display: flex;
     align-items: center;
-    padding: 20px 5%;
+    justify-content: space-between;
+    padding: 15px 5%;
 }
-
 .logo {
-    height: 60px;
+    height: 50px;
     width: auto;
     cursor: pointer;
 }
-
+.links img {
+    cursor: pointer;
+    height: 40px;
+    width: auto;
+}
 main {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    padding: 40px 5%;
+    padding: 30px 5%;
     width: 100%;
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
 }
-
 .greeting_text {
     color: #D09CD0;
-    font-size: 36px;
+    font-size: 28px;
     font-weight: 700;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
 }
-
 .information_section {
     display: flex;
     align-items: center;
     gap: 40px;
-    margin-bottom: 60px;
+    margin-bottom: 50px;
     justify-content: center;
-    padding-top: 40px;
+    padding-top: 20px;
 }
-
 .photo_container {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 15px;
 }
-
 .img_information {
-    width: 220px;
-    height: 220px;
+    width: 180px;
+    height: 180px;
     object-fit: cover;
+    border-radius: 50%;
 }
-
 .photo_button {
     background-color: #EAB7EA;
     border: none;
-    padding: 10px 25px;
+    padding: 10px 20px;
     border-radius: 30px;
     color: #ffffff;
-    font-size: 32px;
+    font-size: 18px;
     cursor: pointer;
     transition: background 0.3s;
 }
-
 .photo_button:hover {
     background-color: #d1b0e6;
 }
-
 .information_text {
     display: flex;
     flex-direction: column;
     gap: 15px;
     flex-grow: 1;
-    max-width: 600px;
+    max-width: 500px;
 }
-
 .reg_auto_input {
     width: 100%;
-    padding: 15px 25px;
+    padding: 12px 20px;
     border: none;
-    font-size: 32px;
+    font-size: 18px;
     font-family: inherit;
     color: #D09CD0;
     outline: none;
     border-radius: 30px;
     background-color: #F1E6F6;
 }
-
 .reg_auto_input::placeholder {
     color: #D09CD0;
     opacity: 0.7;
 }
-
 .section_title {
     color: #D09CD0;
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 400;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
-
 .habits_section {
-    margin-bottom: 60px;
+    margin-bottom: 50px;
 }
-
 .habits_grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(280px, 1fr)); 
     gap: 20px;
     margin-bottom: 30px;
 }
-
 .habit_card {
     display: flex;
     align-items: center;
     gap: 15px;
     background-color: #F1E6F6;
-    padding: 20px;
+    padding: 15px 20px;
     border-radius: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
 }
-
 .habit_card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(208, 156, 208, 0.2);
 }
-
 .habit_icon {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
     color: #ffffff;
     flex-shrink: 0;
 }
+.habit_icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
 .habit_name {
-    font-size: 32px;
+    font-size: 20px;
     color: #D09CD0;
     font-weight: 500;
+    word-break: break-word;
 }
-
-.habit_btn {
-    background-color: #EAB7EA;
-    border: none;
-    padding: 10px 25px;
-    border-radius: 20px;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.habit_btn:hover {
-    background-color: #d1b0e6;
-}
-
 .add_habit_button {
     display: block;
     margin: 0 auto;
     background-color: #EAB7EA;
     border: none;
-    padding: 15px 50px;
+    padding: 12px 40px;
     border-radius: 30px;
     color: #ffffff;
-    font-size: 36px;
+    font-size: 20px;
     cursor: pointer;
     transition: background 0.3s;
 }
-
 .add_habit_button:hover {
     background-color: #d1b0e6;
 }
-
 .time_section {
-    margin-bottom: 60px;
+    margin-bottom: 50px;
 }
-
 .timer_button {
     display: block;
     margin: 0 auto;
     background-color: #EAB7EA;
     border: none;
-    padding: 15px 50px;
+    padding: 12px 40px;
     border-radius: 30px;
     color: #ffffff;
-    font-size: 36px;
+    font-size: 20px;
     cursor: pointer;
     transition: background 0.3s;
     max-width: 300px;
+    text-align: center;
+    text-decoration: none;
 }
-
 .timer_button:hover {
     background-color: #d1b0e6;
 }
-
+.chart_section {
+    margin-bottom: 40px;
+    width: 100%;
+}
+.chart_container {
+    width: 100%;
+    max-width: 500px;
+    height: 350px;
+    margin: 0 auto;
+    position: relative;
+}
+.habits_table_section {
+    width: 100%;
+    margin: 30px 0;
+}
+.table_container {
+    overflow-x: auto;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(208, 156, 208, 0.1);
+}
+.habits_table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background-color: #F1E6F6;
+}
+.habits_table th, .habits_table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 2px solid #ffffff;
+    color: #D09CD0;
+    font-size: 16px;
+}
+.habits_table th {
+    background-color: #EAB7EA;
+    color: #ffffff;
+    font-weight: 600;
+}
+.habits_table th:first-child,
+.habits_table td:first-child {
+    text-align: left;
+    font-weight: bold;
+    padding-left: 20px;
+}
+.habits_table tr:last-child td {
+    border-bottom: none;
+}
+.habits_table .check-mark {
+    color: #D09CD0;
+    font-size: 20px;
+    font-weight: bold;
+}
+.habits_table .no-mark {
+    color: #D0C0D0;
+    font-size: 18px;
+}
+.empty-habits-text {
+    color: #D09CD0;
+    font-size: 20px;
+    font-weight: 700;
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 20px;
+}
 footer {
     background-color: #E7CEF2;
     width: 100%;
-    padding: 20px 5%;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-items: center;
 }
-
-footer .image_footer:first-child {
-    justify-self: start;
-}
-
-footer .image_footer:last-child {
-    justify-self: end;
-}
-
 .image_footer {
-    height: 62px;
+    height: 40px;
     width: auto;
     cursor: pointer;
 }
-
-@media (max-width: 1024px) {
-    .habits_grid, .time_grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .information_section {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-    
-    .information_text {
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-    .greeting_text {
-        font-size: 28px;
-    }
-    
-    .section_title {
-        font-size: 24px;
-    }
-    
-    .logo {
-        height: 50px;
-    }
-
-    .img_information {
-        width: 120px;
-        height: 120px;
-    }
-
-    .chart_container {
-        height: 250px;
-    }
-
-    .image_footer {
-        height: 40px;
-    }
-}
-
-@media (max-width: 480px) {
-    .greeting_text {
-        font-size: 22px;
-    }
-    
-    .section_title {
-        font-size: 20px;
-    }
-
-    .reg_auto_input {
-        font-size: 16px;
-        padding: 12px 20px;
-    }
-
-    .chart_container {
-        height: 200px;
-    }
-
-    .image_footer {
-        height: 30px;
-    }
-
-    .habit_name {
-    font-size: 16px;
-    }
-
-    .time_name {
-    font-size: 16px;
-    }
-
-    .time_icon img{
-    width: 30px;
-    height: 30px;
-    }
-
-    .habit_icon img{
-    width: 30px;
-    height: 30px;
-    }
-
-    .time_value {
-       font-size: 16px; 
-    }
-
-    .add_habit_button {
-        font-size: 16px;
-        padding: 10px;
-    }
-
-    .timer_button {
-        font-size: 16px;
-        padding: 10px;
-    }
-
-    .habit_card {
-        padding: 5px;
-    }
-
-    .time_card {
-        padding: 10px;
-    }
-}
-
-.chart-container {
-    width: 100%;
-    max-width: 700px;
-    margin: 30px auto;
-    padding: 20px;
-
-    background-color: #ffffff;
-    border-radius: 15px;
-}
-
-.chart-container h2 {
-    margin-bottom: 20px;
-    text-align: center;
-    font-size: 20px;
-}
-
-.chart-container canvas {
-    width: 100%;
-    max-height: 350px;
-}
-
 #scrollTopBtn {
     position: fixed;
     bottom: 30px;
@@ -383,172 +284,19 @@ footer .image_footer:last-child {
     opacity: 0;
     visibility: hidden;
 }
-
 #scrollTopBtn:hover {
     background-color: #d1b0e6;
     transform: translateY(-3px);
 }
-
 #scrollTopBtn.show {
     opacity: 1;
     visibility: visible;
 }
-
-.habit_modal {
-    background-color: #ffffff;
-    border-radius: 30px;
-    padding: 40px;
-    width: 90%;
-    max-width: 700px;
-    text-align: left;
-    position: relative;
-}
-
-.habit_modal_header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
-.habit_modal_header h3 {
-    color: #D09CD0;
-    font-size: 36px;
-    font-weight: 400;
-}
-
-.close_modal_btn {
-    background: none;
-    border: none;
-    font-size: 40px;
-    color: #EAB7EA;
-    cursor: pointer;
-    line-height: 1;
-    transition: color 0.3s;
-}
-
-.close_modal_btn:hover {
-    color: #D09CD0;
-}
-
-.habit_modal_body {
-    display: flex;
-    gap: 40px;
-    margin-bottom: 30px;
-}
-
-.habit_photo_section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-}
-
-.habit_preview {
-    width: 140px;
-    height: 140px;
-    background-color: #F1E6F6;
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    position: relative;
-}
-
-.habit_preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.plus_icon {
-    font-size: 40px;
-    color: #D09CD0;
-    opacity: 0.5;
-}
-
-.photo_upload_btn {
-    background-color: #EAB7EA;
-    color: white;
-    border: none;
-    padding: 10px 30px;
-    border-radius: 20px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.photo_upload_btn:hover {
-    background-color: #d1b0e6;
-}
-
-.habit_inputs_section {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    justify-content: center;
-}
-
-.habit_inputs_section .reg_auto_input {
-    background-color: #F1E6F6;
-    border-radius: 20px;
-    padding: 15px 20px;
-    font-size: 18px;
-    color: #D09CD0;
-}
-
-.color_select_wrapper {
-    display: flex;
-    align-items: center;
-    background-color: #F1E6F6;
-    border-radius: 20px;
-    padding: 10px 20px;
-    cursor: pointer;
-    position: relative;
-    height: 55px;
-}
-
-.color_select_wrapper input[type="color"] {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.color_select_wrapper span {
-    color: #D09CD0;
-    font-size: 18px;
-}
-
-.habit_submit_btn {
-    display: block;
-    margin: 0 auto;
-    background-color: #EAB7EA;
-    color: white;
-    border: none;
-    padding: 15px 60px;
-    border-radius: 20px;
-    font-size: 24px;
-    cursor: pointer;
-    transition: background 0.3s;
-    width: 100%;
-    max-width: 300px;
-}
-
-.habit_submit_btn:hover {
-    background-color: #d1b0e6;
-}
-
 .modal_overlay {
     position: fixed;
     top: 0;
-    left: 0;
-    width: 100%;
+    left: 0; 
+    width: 100%; 
     height: 100%;
     background-color: rgba(209, 105, 230, 0.5);
     z-index: 9999;
@@ -556,178 +304,202 @@ footer .image_footer:last-child {
     justify-content: center;
     align-items: center;
 }
-
 .modal_overlay.active {
     display: flex;
 }
-
-@media (max-width: 768px) {
-    .habit_modal_body {
-        flex-direction: column;
-        align-items: center;
-    }
-    .habit_inputs_section {
-        width: 100%;
-    }
+.habit_modal {
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 30px;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
 }
-
+.habit_modal_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.habit_modal_header h3 {
+    color: #D09CD0;
+    font-size: 24px;
+    font-weight: 400;
+}
+.close_modal_btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.close_modal_btn img {
+    width: 30px;
+    height: 30px;
+}
+.habit_modal_body {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+.habit_photo_section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.habit_preview {
+    width: 120px;
+    height: 120px;
+    background-color: #F1E6F6;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.habit_preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.plus_icon {
+    font-size: 40px;
+    color: #D09CD0;
+    opacity: 0.5;
+}
+.photo_upload_btn {
+    background-color: #EAB7EA;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.habit_inputs_section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.habit_inputs_section .reg_auto_input {
+    padding: 10px 15px;
+    font-size: 16px;
+}
+.habit_submit_btn {
+    display: block;
+    margin: 0 auto;
+    background-color: #EAB7EA;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 20px;
+    font-size: 18px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 250px;
+}
 .habit_check_modal {
     max-width: 350px;
     padding: 30px 20px;
     background-color: #ffffff;
     border-radius: 30px;
+    text-align: center;
 }
-
+.check_habit_title {
+    font-size: 20px;
+    color: #D09CD0;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.check_habit_buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
 .modal_button {
     padding: 10px 25px;
     font-size: 16px;
     border-radius: 8px;
     border: none;
     cursor: pointer;
+    font-weight: bold;
     transition: opacity 0.2s;
 }
-
-.modal_button:hover {
-    opacity: 0.8;
+.modal_button:hover { 
+    opacity: 0.8; 
 }
-
-#modalOverlay .modal {
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(208, 156, 208, 0.3);
-    animation: modalAppear 0.3s ease-out;
+.btn-yes { 
+    background: #D09CD0; 
+    color: white; 
 }
-
-#modalOverlay .modal_button {
-    transition: background 0.2s, transform 0.1s;
-    font-weight: bold;
+.btn-no { 
+    background: #f0f0f0; 
+    color: #333; 
 }
-
-#modalOverlay .modal_button:hover {
-    background: #c58ac5 !important;
+.btn-general { 
+    background: #D09CD0; 
+    color: white; 
 }
-
-.habits_table_section {
-    width: 100%;
-    margin: 40px 0;
-}
-
-.habits_table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #F1E6F6;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(208, 156, 208, 0.1);
-}
-
-.habits_table th, .habits_table td {
-    padding: 15px;
-    text-align: center;
-    border-bottom: 2px solid #ffffff;
-    color: #D09CD0;
-    font-size: 18px;
-}
-
-.habits_table th {
-    background-color: #EAB7EA;
-    color: #ffffff;
-    font-weight: 600;
-}
-
-.habits_table th:first-child,
-.habits_table td:first-child {
-    text-align: left;
-    font-weight: bold;
-    padding-left: 25px;
-}
-
-.habits_table tr:last-child td {
-    border-bottom: none;
-}
-
-.habits_table .check-mark {
-    color: #D09CD0;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.habits_table .no-mark {
-    color: #D0C0D0;
-    font-size: 20px;
-}
-
-.empty-habits-text {
-    color: #D09CD0;
-    font-size: 36px;
-    font-weight: 700;
-    grid-column: 1/-1;
-    text-align: center;
-}
-
-.check-icon {
-    color: white;
-    font-size: 24px;
-}
-
-.table_container {
-    overflow-x: auto;
-    width: 100%;
-}
-
-.table-status {
-    text-align: center;
-    color: #D09CD0;
-}
-
-.timer_button {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-}
-
-.check_habit_title {
-    text-align: center;
-    font-size: 24px;
-    color: #D09CD0;
-    font-weight: bold;
-    margin-bottom: 30px;
-}
-
-.check_habit_buttons {
-    display: flex;
-    gap: 15px;
-    justify-content: center;
-}
-
-.btn-yes {
-    background: #D09CD0;
-    color: white;
-}
-
-.btn-no {
-    background: #f0f0f0;
-    color: #333;
-}
-
 .general_modal {
     text-align: center;
-    padding: 40px 30px;
+    padding: 30px;
     max-width: 400px;
 }
-
 .general_modal .modal_message {
-    font-size: 22px;
+    font-size: 18px;
     color: #333;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
-
-.btn-general {
-    background: #D09CD0;
-    color: white;
-    padding: 10px 30px;
-    border-radius: 8px;
-    font-size: 16px;
-    border: none;
-    cursor: pointer;
+@media (max-width: 768px) {
+    .information_section {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .information_text {
+        max-width: 100%;
+    }
+    .habit_modal_body {
+        flex-direction: column;
+        align-items: center;
+    }
+    .habits_grid {
+        grid-template-columns: 1fr;
+    }
+    .habit_name {
+        font-size: 18px;
+    }
+    .greeting_text {
+        font-size: 24px;
+    }
+    .image_footer {
+        height: 30px;
+    }
+}
+@media (max-width: 480px) {
+    .header_first {
+        padding: 10px 5%;
+    }
+    .logo {
+        height: 40px;
+    }
+    .links img {
+        height: 30px;
+    }
+    .greeting_text {
+        font-size: 20px;
+    }
+    .img_information {
+        width: 140px;
+        height: 140px;
+    }
+    .add_habit_button, .timer_button {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+    footer {
+        padding: 10px 5%;
+    }
 }

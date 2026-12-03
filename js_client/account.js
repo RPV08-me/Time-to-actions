@@ -54,7 +54,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             `;
             
             card.onclick = () => openHabitCheckModal(h);
-            
             grid.appendChild(card);
         });
     }
@@ -94,7 +93,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         try {
             const response = await api('/api/habits/stats/table');
-            
             const tableData = response.tableData || [];
             
             if (!tableData || tableData.length === 0) {
@@ -126,6 +124,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
    
     async function renderCharts() {
+        if (typeof Chart === 'undefined') {
+            console.warn('Библиотека Chart.js не загружена.');
+            return; 
+        }
+
         const chartSections = document.querySelectorAll('.chart_container');
         if (chartSections.length < 1) return;
         
@@ -138,20 +141,28 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         try {
             const stats = await api('/api/time/stats');
+            console.log("Данные для графика:", stats);
+
             const ctxTime = timeCanvas.getContext('2d');
             
-            const hasData = stats.length > 0 && stats.some(s => s.seconds > 0);
+            const hasData = stats && stats.length > 0;
+
+            const chartData = hasData 
+                ? stats.map(s => Number(((s.seconds || 0) / 3600).toFixed(2))) 
+                : [1];
+
             const defaultColors = ['#D09CD0', '#EAB7EA', '#E7CEF2', '#C29BC9'];
+            const bgColors = hasData 
+                ? stats.map((s, index) => s.color || defaultColors[index % defaultColors.length]) 
+                : ['#F1E6F6'];
 
             new Chart(ctxTime, {
                 type: 'doughnut',
                 data: {
-                    labels: hasData ? stats.map(s => s.name) : ['Пока нет записей'],
+                    labels: hasData ? stats.map(s => s.name || 'Без названия') : ['Пока нет записей'],
                     datasets: [{
-                        data: hasData ? stats.map(s => Number((s.seconds / 3600).toFixed(2))) : [1],
-                        backgroundColor: hasData 
-                            ? stats.map((s, index) => s.color || defaultColors[index % defaultColors.length]) 
-                            : ['#F1E6F6'],
+                        data: chartData,
+                        backgroundColor: bgColors,
                         borderWidth: 2,
                         borderColor: '#ffffff'
                     }]
@@ -170,7 +181,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                 }
             });
-        } catch (e) { console.error('Ошибка графика времени:', e); }
+            console.log("ГРАФИК ОТРИСОВАН!");
+        } catch (e) { 
+            console.error("Ошибка графика времени:", e); 
+        }
     }
 
     const addBtn = document.getElementById('addHabitBtn');
@@ -249,4 +263,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadHabits();
     renderHabitsTable();
     renderCharts();
+
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await api('/api/logout', 'POST');
+                window.location.href = '/html/auto.html';
+            } catch (error) {
+                console.error('Ошибка при выходе:', error);
+                showModal('Не удалось выйти из аккаунта', true);
+            }
+        });
+    } 
 });
